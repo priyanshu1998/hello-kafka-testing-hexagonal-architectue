@@ -5,6 +5,7 @@ import org.springframework.stereotype.Component;
 
 import com.priyanshu.avro.stock.quote.StockQuote;
 
+import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 
 @Component
@@ -19,5 +20,10 @@ public class ProducerUtil {
 
     public void produceStockQuote(StockQuote stockQuote) {
         kafkaTemplate.send("stock-quotes", stockQuote.getSymbol().toString(), stockQuote);
+    }
+
+    @PostConstruct
+    void afterSetup(){
+        log.info(kafkaTemplate.toString());
     }
 }
